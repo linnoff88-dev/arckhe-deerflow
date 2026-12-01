@@ -67,7 +67,35 @@
     html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
     html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
     html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217, 119, 6, 0.08); }
-  </style>
+  
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 
@@ -322,7 +350,7 @@
       <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
         <h3 class="text-lg font-semibold text-white mb-4">Passos do lab</h3>
         <ol class="space-y-4 text-neutral-300">
-          <li class="flex items-start space-x-3"><span class="text-blue-400 font-bold">1.</span><div><strong class="text-white">Criar arquivo</strong> em <code class="text-blue-400">deerflow/app/middleware/tool_logger.py</code>. A app importa do harness, nunca o contrário.</div></li>
+          <li class="flex items-start space-x-3"><span class="text-blue-400 font-bold">1.</span><div><strong class="text-white">Criar arquivo</strong> em <code class="text-blue-400">arckhe-deerflow/app/middleware/tool_logger.py</code>. A app importa do harness, nunca o contrário.</div></li>
           <li class="flex items-start space-x-3"><span class="text-blue-400 font-bold">2.</span><div><strong class="text-white">Escrever o middleware</strong>:
             <pre class="bg-dark-900 rounded-lg p-4 mt-2 text-xs text-blue-400 overflow-x-auto"><code>import time, logging
 from deerflow.harness.middleware import ToolMiddleware, ToolCall, ToolResult
@@ -342,7 +370,7 @@ class ToolLogger(ToolMiddleware):
             log.warning("tool_err name=%s ms=%.1f err=%s", call.name, elapsed, e)
             raise</code></pre>
           </div></li>
-          <li class="flex items-start space-x-3"><span class="text-blue-400 font-bold">3.</span><div><strong class="text-white">Registrar no bootstrap</strong>. Em <code class="text-blue-400">deerflow/app/bootstrap.py</code>, adicione <code class="text-blue-400">harness.middleware.add(ToolLogger())</code> <em>antes</em> dos middlewares já existentes.</div></li>
+          <li class="flex items-start space-x-3"><span class="text-blue-400 font-bold">3.</span><div><strong class="text-white">Registrar no bootstrap</strong>. Em <code class="text-blue-400">arckhe-deerflow/app/bootstrap.py</code>, adicione <code class="text-blue-400">harness.middleware.add(ToolLogger())</code> <em>antes</em> dos middlewares já existentes.</div></li>
           <li class="flex items-start space-x-3"><span class="text-blue-400 font-bold">4.</span><div><strong class="text-white">Reiniciar</strong>: <code class="text-blue-400">docker compose restart deerflow</code>. Confirme no log startup a linha <em>"middleware registered: tool_logger"</em>.</div></li>
           <li class="flex items-start space-x-3"><span class="text-blue-400 font-bold">5.</span><div><strong class="text-white">Rodar query</strong> que use pelo menos uma tool (ex: <em>"pesquise sobre LangGraph e me dê 3 referências"</em>). Em seguida <code class="text-blue-400">docker compose logs --tail=50 deerflow</code> e procure linhas <code class="text-blue-400">tool_ok</code>.</div></li>
           <li class="flex items-start space-x-3"><span class="text-blue-400 font-bold">6.</span><div><strong class="text-white">Validar no LangSmith</strong>: cruze as durações do log com o trace — devem bater em ±10ms. Se nêo baterem, provavelmente há middleware extra entre o logger e o handler.</div></li>

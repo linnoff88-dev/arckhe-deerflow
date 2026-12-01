@@ -1,8 +1,8 @@
 ï»¿# Curso: DeerFlow 2.0 ê¢â¬â do bêÂ¡sico ao avanêÂ§ado
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -19,7 +19,7 @@ O curso cobre trêÂªs frentes:
 ## Estrutura do repositêÂ³rio
 
 ```
-deerflow/
+arckhe-deerflow/
 ê¢âÅê¢ââ¬ê¢ââ¬ docs/
 ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ plano-do-curso.md           # Plano mestre do curso (mêÂ³dulos, labs, entregêÂ¡veis)
 ê¢âÅê¢ââ¬ê¢ââ¬ track-1-fundamentos/            # Material do Track 1 (a produzir)
@@ -51,6 +51,6 @@ Ver o final de `docs/plano-do-curso.md` para o checklist de decisêÂµes em a
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
