@@ -1,452 +1,38 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 1.7 — Integrações de bolso | DeerFlow 2.0 | ARCKHÉ AI</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 1.7 — Integrações de bolso | DeerFlow 2.0 | ARCKHÉ AI</title> <script src="https://cdn.tailwindcss.com"></script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-
-    /* Light mode - base */
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100, html:not(.dark) .text-white { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(108, 103, 189, 0.12); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(108, 103, 189, 0.35); }
-
-    /* Light mode - T1 Emerald */
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5, 150, 105, 0.25); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .bg-emerald-600 { background-color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500:hover { background-color: #10b981; }
-
-    /* Light mode - outros (nav) */
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217, 119, 6, 0.08); }
-
-    /* Light mode - blue (dados + botêo próxima trilha) */
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
-    html:not(.dark) .bg-blue-600 { background-color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500:hover { background-color: #3b82f6; }
-
-    /* Light mode - red (alertas) */
-    html:not(.dark) .text-red-400 { color: #dc2626; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(220, 38, 38, 0.08); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(220, 38, 38, 0.25); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- NAVIGATION -->
-  <nav class="sticky top-0 z-40 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">🦌</span>
-            <span class="font-bold text-lg hidden sm:inline">DeerFlow 2.0</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Avançado I</span></a>
-          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Avançado II</span></a>
-          <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Comparativo</span></a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- BREADCRUMB -->
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <div class="flex items-center space-x-2 text-sm text-neutral-400">
-      <a href="../../index.html" class="hover:text-emerald-400">Início</a>
-      <span>/</span>
-      <a href="index.html" class="hover:text-emerald-400">Trilha 1</a>
-      <span>/</span>
-      <span class="text-emerald-400">Módulo 1.7</span>
-    </div>
-  </nav>
-
-  <!-- HEADER -->
-  <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.7</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">📲 Integrações de bolso</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">
-        Telegram, Slack, Feishu/WeChat/WeCom para falar com o agente fora do navegador — e LangSmith/Langfuse para saber o que ele fez. Ao final, seu DeerFlow responde pelo celular e cada execuçêo fica auditável.
-      </p>
-      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">40</div><div class="text-xs text-neutral-400">Minutos</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- Intro -->
-    <div class="mb-12 bg-primary/10 rounded-xl border border-primary/30 p-6">
-      <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Como ler este módulo</h3>
-      <p class="text-neutral-300">Este é o <strong class="text-primary">módulo final da Trilha 1</strong>. Os três primeiros tópicos cobrem canais IM (Telegram, Slack, família asiática), os dois seguintes cobrem tracing (LangSmith, Langfuse), e o lab costura os dois mundos — bot + trace em tempo real. Depois desta página, você segue para a Trilha 2 e começa o DeerFlow avançado.</p>
-    </div>
-
-    <!-- TOPICO 1 -->
-    <section id="topico-1" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span>
-        <h2 class="text-2xl font-bold">✈️ Telegram — bot pessoal no celular</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Telegram é o canal IM mais rápido de ligar. O DeerFlow tem suporte nativo: você cria um bot via BotFather, cola o token no <code class="text-emerald-400">.env</code>, habilita no config.yaml e reinicia. A partir daí, qualquer mensagem privada para o bot chega no lead_agent, preservando <strong class="text-emerald-400">sessêo por usuário e memória por usuário</strong>. Fotos, áudios e documentos funcionam nativamente.
-      </p>
-
-      <div class="space-y-6 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Criar o bot via BotFather</h4>
-            <p class="text-neutral-300 text-sm">Abra o Telegram, fale com <code class="text-emerald-400">@BotFather</code>, use <code class="text-emerald-400">/newbot</code>, escolha nome e username. O BotFather devolve um token — copie, guarde, nunca commite.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Token no .env</h4>
-            <p class="text-neutral-300 text-sm">Adicione <code class="text-emerald-400">TELEGRAM_BOT_TOKEN=...</code>. Habilite <code class="text-emerald-400">channels.telegram.enabled: true</code> no config.yaml apontando para <code class="text-emerald-400">${TELEGRAM_BOT_TOKEN}</code>.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Reiniciar e testar</h4>
-            <p class="text-neutral-300 text-sm"><code class="text-emerald-400">make doctor</code> para confirmar que o provider do Telegram está saudável. Depois <code class="text-emerald-400">make docker-start</code> (ou equivalente) e mande "oi" para o bot. O DeerFlow responde.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">4</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Sessêo por chat</h4>
-            <p class="text-neutral-300 text-sm">Cada chat Telegram vira uma sessêo DeerFlow distinta. Isso significa memória por usuário, histórico por usuário, e a possibilidade de plugar outras pessoas no mesmo bot com contextos isolados.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3>
-        <p class="text-neutral-300">Para demos rápidas, deixe o bot <strong class="text-primary">privado</strong> (no BotFather, <code class="text-primary">/setjoingroups</code> desabilitado) e só envie o link para quem deve testar. Abrir o bot em grupos públicos sem rate limit é pedido de conta queimada.</p>
-      </div>
-    </section>
-
-    <!-- TOPICO 2 -->
-    <section id="topico-2" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">💬 Slack — onde o time trabalha</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Slack é onde a maioria dos times corporativos já vive. Plugar bem o DeerFlow ali é a diferença entre <em>"interessante"</em> e <em>"adotado"</em>. O DeerFlow cria um Slack App com scopes mínimos, escuta via socket mode (sem precisar expor porta pública) e <strong class="text-emerald-400">cada thread vira uma sessêo</strong> — permitindo múltiplas conversas paralelas sem confundir histórico.
-      </p>
-
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🎯</span> Setup mínimo</h3>
-        <ul class="space-y-2 text-neutral-300 text-sm">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Criar o App</strong> — api.slack.com/apps, From scratch, nome, workspace</li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Scopes OAuth</strong> — <code>chat:write</code>, <code>im:history</code>, <code>app_mentions:read</code>, <code>files:write</code></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Socket mode</strong> — habilitar (evita precisar de ngrok/endpoint público)</li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Event subscriptions</strong> — <code>message.im</code>, <code>app_mention</code></li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Install no workspace</strong> — o admin aprova o escopo</li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Token + App-Level Token</strong> — dois tokens no <code>.env</code>: <code>SLACK_BOT_TOKEN</code> e <code>SLACK_APP_TOKEN</code></li>
-        </ul>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Sessêo por thread</h3>
-        <p class="text-neutral-300">Quando alguém abre uma thread em qualquer canal mencionando o bot, o DeerFlow trata aquela thread como uma sessêo própria. O contexto dentro da thread é isolado — o agente nêo mistura com outras conversas. É o padrêo certo para Slack: evita a bagunça de uma única sessêo por canal.</p>
-      </div>
-    </section>
-
-    <!-- TOPICO 3 -->
-    <section id="topico-3" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span>
-        <h2 class="text-2xl font-bold">🟣 Feishu, WeChat, WeCom</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        A família IM asiática suportada nativamente. Faz sentido se você trabalha num time com presença na China ou no ecossistema ByteDance — <strong class="text-emerald-400">Feishu</strong> (Lark fora da China) é o "Slack deles", <strong class="text-emerald-400">WeCom</strong> é o "Slack corporativo da Tencent", e <strong class="text-emerald-400">WeChat</strong> oficial accounts cobrem o lado consumer. Mesmo fora dessas empresas, vale entender a abstraçêo: é um <strong>ótimo estudo de caso de plugabilidade</strong>.
-      </p>
-
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🎯</span> Abstraçêo comum de canal IM</h3>
-        <p class="text-neutral-300 mb-4">Todos os canais IM suportados implementam o mesmo <strong class="text-emerald-400">contrato interno</strong>: recebem mensagem → rotearam para lead_agent com metadados de usuário/sessêo → devolvem resposta. Isso significa que features novas (arquivos, streaming, botões de aprovaçêo) ganhas num canal costumam chegar nos outros.</p>
-        <ul class="space-y-2 text-neutral-300 text-sm">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Feishu/Lark</strong> — app via Open Platform, <code>APP_ID</code> + <code>APP_SECRET</code>, event subscription via webhook</li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>WeCom</strong> — App empresarial, token + encoding AES, callback URL</li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>WeChat</strong> — conta oficial, token, modelo de reply ativo/passivo</li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Custom agents por canal</strong> — mesma feature do Slack, diferentes personas dependendo de onde o bot mora</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- TOPICO 4 -->
-    <section id="topico-4" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span>
-        <h2 class="text-2xl font-bold">📊 Tracing com LangSmith</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Debug sem tracing é adivinhaçêo. <strong class="text-emerald-400">LangSmith</strong> é o serviço de tracing da LangChain — o DeerFlow, como roda sobre LangGraph, exporta cada execuçêo como uma árvore hierárquica de chamadas para lá automaticamente quando habilitado. Você enxerga planejamento, skills, sub-agents, tool calls, tokens consumidos, erros, latência, tudo com timeline.
-      </p>
-
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🎯</span> O que fica visível no LangSmith</h3>
-        <ul class="space-y-2 text-neutral-300 text-sm">
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Árvore de chamadas</strong> — cada nó do grafo vira um span; cliques abrem o payload de entrada/saída</li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Tokens e custo</strong> — contabilizado por execuçêo, filtrable por skill ou provider</li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Erros</strong> — stack traces dentro do nó que falhou, sem precisar bater log no container</li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Datasets e evals</strong> — salvar prompts reais como base de regressêo para mudanças futuras</li>
-          <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Anotações</strong> — time pode marcar traces como "bom", "ruim", "regressêo" para depois analisar padrêo</li>
-        </ul>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Setup é trivial</h3>
-        <p class="text-neutral-300"><code class="text-primary">LANGCHAIN_TRACING_V2=true</code>, <code class="text-primary">LANGCHAIN_API_KEY=...</code>, <code class="text-primary">LANGCHAIN_PROJECT=deerflow-meu-nome</code> no <code class="text-primary">.env</code>. Reinicie. A partir da próxima execuçêo, tudo flui para o painel. É a integraçêo com melhor retorno sobre o esforço do DeerFlow inteiro.</p>
-      </div>
-    </section>
-
-    <!-- TOPICO 5 -->
-    <section id="topico-5" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span>
-        <h2 class="text-2xl font-bold">🔭 Tracing com Langfuse</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Se enviar dados para um SaaS é problema — compliance, dados regulados, política corporativa — <strong class="text-emerald-400">Langfuse</strong> é a alternativa. É open-source, self-hosted em minutos (Docker Compose oficial), com conceito de trace hierárquico semelhante. O DeerFlow trata os dois como intercambiáveis: você escolhe no config.yaml, muda duas linhas, os traces passam a fluir para Langfuse em vez de LangSmith.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-          <h4 class="font-bold text-emerald-400 mb-4">LangSmith</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Hosted, zero operaçêo</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Setup em 3 variáveis</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Datasets e evals integrados</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Grátis para volume baixo</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Dados saem da sua infra</span></li>
-          </ul>
-        </div>
-        <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-          <h4 class="font-bold text-blue-400 mb-4">Langfuse</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Self-hosted, dados ficam com você</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Open-source (Apache 2.0)</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Dashboards customizáveis</span></li>
-            <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Bom para compliance/LGPD</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Você mantém o Postgres e o Clickhouse</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Regra simples</h3>
-        <p class="text-neutral-300">Uso pessoal ou equipe pequena sem compliance estrito: <strong class="text-primary">LangSmith</strong>, sem pensar. Empresa com dados regulados, cliente que proíbe envio para SaaS, ou você simplesmente quer controle total: <strong class="text-primary">Langfuse self-hosted</strong>. Nos dois casos, o DeerFlow cria os traces do mesmo jeito — o destino é uma config.</p>
-      </div>
-    </section>
-
-    <!-- TOPICO 6 - LAB -->
-    <section id="topico-6" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span>
-        <h2 class="text-2xl font-bold">🧪 Lab: bot de Telegram + trace em tempo real</h2>
-      </div>
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        O lab final da Trilha 1 costura duas peças que parecem separadas — canal IM e observabilidade — em uma única tarefa. Você vai <strong class="text-emerald-400">conversar pelo celular enquanto observa os traces pipocarem no laptop</strong>. É satisfatório e educativo ao mesmo tempo: mostra que a mesma execuçêo é auditável independentemente de onde o prompt entrou.
-      </p>
-
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🎯</span> O que você vai fazer</h3>
-        <p class="text-neutral-300">Ligar um bot do Telegram ao seu DeerFlow, habilitar LangSmith (ou Langfuse), enviar 3 prompts pelo celular, e observar o trace aparecer em tempo real no navegador do laptop.</p>
-      </div>
-
-      <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Por que esse lab</h3>
-        <p class="text-neutral-300">Dois motivos. Primeiro, o lado prático: é a forma mais rápida de provar que o DeerFlow deixa de ser uma app local e vira um <em>agente de verdade</em> que você acessa pelo bolso. Segundo, o lado didático: quando o trace flui no laptop enquanto você digita no celular, <strong>a distância entre canal e execuçêo</strong> se dissolve. O mesmo lead_agent, a mesma pilha de skills, o mesmo sandbox — só mudou a boca de entrada.</p>
-      </div>
-
-      <div class="space-y-6 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Criar o bot</h4>
-            <p class="text-neutral-300 text-sm">Siga o passo-a-passo do tópico 1: BotFather, <code class="text-emerald-400">/newbot</code>, token. Salve o token no <code class="text-emerald-400">.env</code> como <code class="text-emerald-400">TELEGRAM_BOT_TOKEN</code>. Confirme que <code class="text-emerald-400">channels.telegram.enabled: true</code> está no YAML.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Habilitar LangSmith</h4>
-            <p class="text-neutral-300 text-sm">Crie uma conta em smith.langchain.com (grátis), crie um projeto <code class="text-emerald-400">deerflow-trilha1</code>, copie a API key. Adicione <code class="text-emerald-400">LANGCHAIN_TRACING_V2=true</code>, <code class="text-emerald-400">LANGCHAIN_API_KEY=...</code>, <code class="text-emerald-400">LANGCHAIN_PROJECT=deerflow-trilha1</code> no <code class="text-emerald-400">.env</code>.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Validar e subir</h4>
-            <p class="text-neutral-300 text-sm"><code class="text-emerald-400">make doctor</code> — deve mostrar Telegram e LangSmith em verde. Se algum aparecer em amarelo/vermelho, conserte antes de prosseguir. Depois <code class="text-emerald-400">make docker-start</code>.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">4</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Abrir o painel do LangSmith</h4>
-            <p class="text-neutral-300 text-sm">No navegador do laptop, deixe o projeto <code class="text-emerald-400">deerflow-trilha1</code> aberto. A view "Runs" fica atualizando ao vivo. Deixe essa aba visível.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">5</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Três prompts pelo celular</h4>
-            <p class="text-neutral-300 text-sm">Abra o bot no Telegram. Envie: (1) "oi" (fact trivial), (2) "me resuma em 3 pontos as diferenças entre RAG e fine-tuning", (3) "use deep-research para comparar 3 frameworks de agentes em 2026". Observe os três traces aparecendo no LangSmith com complexidade crescente.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">6</span></div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Explorar um trace</h4>
-            <p class="text-neutral-300 text-sm">Clique no trace do prompt 3 (deep-research). Abra a árvore de spans. Veja a chamada ao planner, a skill acionada, as chamadas a Tavily/InfoQuest, as chamadas ao LLM, o custo total. Esse trace é a <strong>prova visual</strong> de tudo que você aprendeu na Trilha 1.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESUMO -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8">
-        <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📝</span> Resumo do Módulo</h2>
-
-        <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3">
-            <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Telegram é o canal mais rápido</strong><span class="text-neutral-400"> — BotFather, token, reinício. Sessêo por chat, memória por usuário, arquivos nativos.</span></div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Slack é onde o time está</strong><span class="text-neutral-400"> — App com scopes, socket mode, sessêo por thread. É a diferença entre "interessante" e "adotado".</span></div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Feishu/WeChat/WeCom compartilham abstraçêo</strong><span class="text-neutral-400"> — mesmo contrato interno, features chegam em paralelo. Estudo de caso de plugabilidade.</span></div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">LangSmith tem o melhor ROI</strong><span class="text-neutral-400"> — três variáveis no .env, árvore de chamadas, custo, erros, datasets. Uso pessoal = sem pensar.</span></div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Langfuse é a alternativa self-hosted</strong><span class="text-neutral-400"> — dados ficam com você, Apache 2.0, compliance-friendly. Intercambiável com LangSmith via config.</span></div>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="text-emerald-400 mt-1">✓</span>
-            <div><strong class="text-white">Canal e execuçêo sêo independentes</strong><span class="text-neutral-400"> — o mesmo lead_agent atende UI, Telegram, Slack. Trace revela isso instantaneamente.</span></div>
-          </div>
-        </div>
-
-        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-          <h3 class="font-semibold text-emerald-400 mb-2">Próxima Trilha:</h3>
-          <p class="text-neutral-300">Trilha 2 — 🧭 DeerFlow Avançado I</p>
-          <p class="text-neutral-400 text-sm mt-1">Sub-agents, context engineering, composiçêo de skills, custom agents e monitoramento. Você sai do fundamentalismo e começa a montar agentes que parecem o seu time.</p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="modulo-1-6.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Módulo Anterior</a>
-          <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">Voltar para Trilha</a>
-          <a href="../trilha2/index.html" class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors">Próxima Trilha →</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-dark-600 py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>DeerFlow 2.0 — do básico ao avançado · <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a> · 2026</p>
-    </div>
-  </footer>
-
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+    } </script> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100,html:not(.dark) .text-white{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}html:not(.dark) .bg-primary\/10{background-color:rgba(108,103,189,.12)}html:not(.dark) .border-primary\/30{border-color:rgba(108,103,189,.35)}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .bg-emerald-900\/20{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .bg-emerald-600{background-color:#059669}html:not(.dark) .hover\:bg-emerald-500:hover{background-color:#10b981}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.08)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .bg-blue-600{background-color:#2563eb}html:not(.dark) .hover\:bg-blue-500:hover{background-color:#3b82f6}html:not(.dark) .text-red-400{color:#dc2626}html:not(.dark) .bg-red-900\/20{background-color:rgba(220,38,38,.08)}html:not(.dark) .border-red-500\/30{border-color:rgba(220,38,38,.25)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-40 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">🦌</span> <span class="font-bold text-lg hidden sm:inline">DeerFlow 2.0</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span></a> <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Avançado I</span></a> <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Avançado II</span></a> <a href="../trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Comparativo</span></a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a href="../../index.html" class="hover:text-emerald-400">Início</a> <span>/</span> <a href="index.html" class="hover:text-emerald-400">Trilha 1</a> <span>/</span> <span class="text-emerald-400">Módulo 1.7</span> </div> </nav> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.7</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">📲 Integrações de bolso</h1> <p class="text-lg text-neutral-400 max-w-3xl"> Telegram, Slack, Feishu/WeChat/WeCom para falar com o agente fora do navegador — e LangSmith/Langfuse para saber o que ele fez. Ao final, seu DeerFlow responde pelo celular e cada execução fica auditável. </p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">40</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="mb-12 bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Como ler este módulo</h3> <p class="text-neutral-300">Este é o <strong class="text-primary">módulo final da Trilha 1</strong>. Os três primeiros tópicos cobrem canais IM (Telegram, Slack, família asiática), os dois seguintes cobrem tracing (LangSmith, Langfuse), e o lab costura os dois mundos — bot + trace em tempo real. Depois desta página, você segue para a Trilha 2 e começa o DeerFlow avançado.</p> </div> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">✈️ Telegram — bot pessoal no celular</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Telegram é o canal IM mais rápido de ligar. O DeerFlow tem suporte nativo: você cria um bot via BotFather, cola o token no <code class="text-emerald-400">.env</code>, habilita no config.yaml e reinicia. A partir daí, qualquer mensagem privada para o bot chega no lead_agent, preservando <strong class="text-emerald-400">sessão por usuário e memória por usuário</strong>. Fotos, áudios e documentos funcionam nativamente. </p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Criar o bot via BotFather</h4> <p class="text-neutral-300 text-sm">Abra o Telegram, fale com <code class="text-emerald-400">@BotFather</code>, use <code class="text-emerald-400">/newbot</code>, escolha nome e username. O BotFather devolve um token — copie, guarde, nunca commite.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Token no .env</h4> <p class="text-neutral-300 text-sm">Adicione <code class="text-emerald-400">TELEGRAM_BOT_TOKEN=...</code>. Habilite <code class="text-emerald-400">channels.telegram.enabled: true</code> no config.yaml apontando para <code class="text-emerald-400">${TELEGRAM_BOT_TOKEN}</code>.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Reiniciar e testar</h4> <p class="text-neutral-300 text-sm"><code class="text-emerald-400">make doctor</code> para confirmar que o provider do Telegram está saudável. Depois <code class="text-emerald-400">make docker-start</code> (ou equivalente) e mande "oi" para o bot. O DeerFlow responde.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">4</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Sessão por chat</h4> <p class="text-neutral-300 text-sm">Cada chat Telegram vira uma sessão DeerFlow distinta. Isso significa memória por usuário, histórico por usuário, e a possibilidade de plugar outras pessoas no mesmo bot com contextos isolados.</p> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica prática</h3> <p class="text-neutral-300">Para demos rápidas, deixe o bot <strong class="text-primary">privado</strong> (no BotFather, <code class="text-primary">/setjoingroups</code> desabilitado) e só envie o link para quem deve testar. Abrir o bot em grupos públicos sem rate limit é pedido de conta queimada.</p> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">💬 Slack — onde o time trabalha</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Slack é onde a maioria dos times corporativos já vive. Plugar bem o DeerFlow ali é a diferença entre <em>"interessante"</em> e <em>"adotado"</em>. O DeerFlow cria um Slack App com scopes mínimos, escuta via socket mode (sem precisar expor porta pública) e <strong class="text-emerald-400">cada thread vira uma sessão</strong> — permitindo múltiplas conversas paralelas sem confundir histórico. </p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🎯</span> Setup mínimo</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Criar o App</strong> — api.slack.com/apps, From scratch, nome, workspace</li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Scopes OAuth</strong> — <code>chat:write</code>, <code>im:history</code>, <code>app_mentions:read</code>, <code>files:write</code></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Socket mode</strong> — habilitar (evita precisar de ngrok/endpoint público)</li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Event subscriptions</strong> — <code>message.im</code>, <code>app_mention</code></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Install no workspace</strong> — o admin aprova o escopo</li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Token + App-Level Token</strong> — dois tokens no <code>.env</code>: <code>SLACK_BOT_TOKEN</code> e <code>SLACK_APP_TOKEN</code></li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Sessão por thread</h3> <p class="text-neutral-300">Quando alguém abre uma thread em qualquer canal mencionando o bot, o DeerFlow trata aquela thread como uma sessão própria. O contexto dentro da thread é isolado — o agente não mistura com outras conversas. É o padrão certo para Slack: evita a bagunça de uma única sessão por canal.</p> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🟣 Feishu, WeChat, WeCom</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> A família IM asiática suportada nativamente. Faz sentido se você trabalha num time com presença na China ou no ecossistema ByteDance — <strong class="text-emerald-400">Feishu</strong> (Lark fora da China) é o "Slack deles", <strong class="text-emerald-400">WeCom</strong> é o "Slack corporativo da Tencent", e <strong class="text-emerald-400">WeChat</strong> oficial accounts cobrem o lado consumer. Mesmo fora dessas empresas, vale entender a abstração: é um <strong>ótimo estudo de caso de plugabilidade</strong>. </p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🎯</span> Abstração comum de canal IM</h3> <p class="text-neutral-300 mb-4">Todos os canais IM suportados implementam o mesmo <strong class="text-emerald-400">contrato interno</strong>: recebem mensagem → rotearam para lead_agent com metadados de usuário/sessão → devolvem resposta. Isso significa que features novas (arquivos, streaming, botões de aprovação) ganhas num canal costumam chegar nos outros.</p> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Feishu/Lark</strong> — app via Open Platform, <code>APP_ID</code> + <code>APP_SECRET</code>, event subscription via webhook</li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>WeCom</strong> — App empresarial, token + encoding AES, callback URL</li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>WeChat</strong> — conta oficial, token, modelo de reply ativo/passivo</li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Custom agents por canal</strong> — mesma feature do Slack, diferentes personas dependendo de onde o bot mora</li> </ul> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">📊 Tracing com LangSmith</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Debug sem tracing é adivinhação. <strong class="text-emerald-400">LangSmith</strong> é o serviço de tracing da LangChain — o DeerFlow, como roda sobre LangGraph, exporta cada execução como uma árvore hierárquica de chamadas para lá automaticamente quando habilitado. Você enxerga planejamento, skills, sub-agents, tool calls, tokens consumidos, erros, latência, tudo com timeline. </p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🎯</span> O que fica visível no LangSmith</h3> <ul class="space-y-2 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Árvore de chamadas</strong> — cada nó do grafo vira um span; cliques abrem o payload de entrada/saída</li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Tokens e custo</strong> — contabilizado por execução, filtrable por skill ou provider</li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Erros</strong> — stack traces dentro do nó que falhou, sem precisar bater log no container</li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Datasets e evals</strong> — salvar prompts reais como base de regressão para mudanças futuras</li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><strong>Anotações</strong> — time pode marcar traces como "bom", "ruim", "regressão" para depois analisar padrão</li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Setup é trivial</h3> <p class="text-neutral-300"><code class="text-primary">LANGCHAIN_TRACING_V2=true</code>, <code class="text-primary">LANGCHAIN_API_KEY=...</code>, <code class="text-primary">LANGCHAIN_PROJECT=deerflow-meu-nome</code> no <code class="text-primary">.env</code>. Reinicie. A partir da próxima execução, tudo flui para o painel. É a integração com melhor retorno sobre o esforço do DeerFlow inteiro.</p> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🔭 Tracing com Langfuse</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Se enviar dados para um SaaS é problema — compliance, dados regulados, política corporativa — <strong class="text-emerald-400">Langfuse</strong> é a alternativa. É open-source, self-hosted em minutos (Docker Compose oficial), com conceito de trace hierárquico semelhante. O DeerFlow trata os dois como intercambiáveis: você escolhe no config.yaml, muda duas linhas, os traces passam a fluir para Langfuse em vez de LangSmith. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">LangSmith</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Hosted, zero operação</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Setup em 3 variáveis</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Datasets e evals integrados</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Grátis para volume baixo</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Dados saem da sua infra</span></li> </ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">Langfuse</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Self-hosted, dados ficam com você</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Open-source (Apache 2.0)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Dashboards customizáveis</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Bom para compliance/LGPD</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Você mantém o Postgres e o Clickhouse</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Regra simples</h3> <p class="text-neutral-300">Uso pessoal ou equipe pequena sem compliance estrito: <strong class="text-primary">LangSmith</strong>, sem pensar. Empresa com dados regulados, cliente que proíbe envio para SaaS, ou você simplesmente quer controle total: <strong class="text-primary">Langfuse self-hosted</strong>. Nos dois casos, o DeerFlow cria os traces do mesmo jeito — o destino é uma config.</p> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🧪 Lab: bot de Telegram + trace em tempo real</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> O lab final da Trilha 1 costura duas peças que parecem separadas — canal IM e observabilidade — em uma única tarefa. Você vai <strong class="text-emerald-400">conversar pelo celular enquanto observa os traces pipocarem no laptop</strong>. É satisfatório e educativo ao mesmo tempo: mostra que a mesma execução é auditável independentemente de onde o prompt entrou. </p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🎯</span> O que você vai fazer</h3> <p class="text-neutral-300">Ligar um bot do Telegram ao seu DeerFlow, habilitar LangSmith (ou Langfuse), enviar 3 prompts pelo celular, e observar o trace aparecer em tempo real no navegador do laptop.</p> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📊</span> Por que esse lab</h3> <p class="text-neutral-300">Dois motivos. Primeiro, o lado prático: é a forma mais rápida de provar que o DeerFlow deixa de ser uma app local e vira um <em>agente de verdade</em> que você acessa pelo bolso. Segundo, o lado didático: quando o trace flui no laptop enquanto você digita no celular, <strong>a distância entre canal e execução</strong> se dissolve. O mesmo lead_agent, a mesma pilha de skills, o mesmo sandbox — só mudou a boca de entrada.</p> </div> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Criar o bot</h4> <p class="text-neutral-300 text-sm">Siga o passo-a-passo do tópico 1: BotFather, <code class="text-emerald-400">/newbot</code>, token. Salve o token no <code class="text-emerald-400">.env</code> como <code class="text-emerald-400">TELEGRAM_BOT_TOKEN</code>. Confirme que <code class="text-emerald-400">channels.telegram.enabled: true</code> está no YAML.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Habilitar LangSmith</h4> <p class="text-neutral-300 text-sm">Crie uma conta em smith.langchain.com (grátis), crie um projeto <code class="text-emerald-400">deerflow-trilha1</code>, copie a API key. Adicione <code class="text-emerald-400">LANGCHAIN_TRACING_V2=true</code>, <code class="text-emerald-400">LANGCHAIN_API_KEY=...</code>, <code class="text-emerald-400">LANGCHAIN_PROJECT=deerflow-trilha1</code> no <code class="text-emerald-400">.env</code>.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Validar e subir</h4> <p class="text-neutral-300 text-sm"><code class="text-emerald-400">make doctor</code> — deve mostrar Telegram e LangSmith em verde. Se algum aparecer em amarelo/vermelho, conserte antes de prosseguir. Depois <code class="text-emerald-400">make docker-start</code>.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">4</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Abrir o painel do LangSmith</h4> <p class="text-neutral-300 text-sm">No navegador do laptop, deixe o projeto <code class="text-emerald-400">deerflow-trilha1</code> aberto. A view "Runs" fica atualizando ao vivo. Deixe essa aba visível.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">5</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Três prompts pelo celular</h4> <p class="text-neutral-300 text-sm">Abra o bot no Telegram. Envie: (1) "oi" (fact trivial), (2) "me resuma em 3 pontos as diferenças entre RAG e fine-tuning", (3) "use deep-research para comparar 3 frameworks de agentes em 2026". Observe os três traces aparecendo no LangSmith com complexidade crescente.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold">6</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Explorar um trace</h4> <p class="text-neutral-300 text-sm">Clique no trace do prompt 3 (deep-research). Abra a árvore de spans. Veja a chamada ao planner, a skill acionada, as chamadas a Tavily/InfoQuest, as chamadas ao LLM, o custo total. Esse trace é a <strong>prova visual</strong> de tudo que você aprendeu na Trilha 1.</p> </div> </div> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">📝</span> Resumo do Módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"> <span class="text-emerald-400 mt-1">✓</span> <div><strong class="text-white">Telegram é o canal mais rápido</strong><span class="text-neutral-400"> — BotFather, token, reinício. Sessão por chat, memória por usuário, arquivos nativos.</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-emerald-400 mt-1">✓</span> <div><strong class="text-white">Slack é onde o time está</strong><span class="text-neutral-400"> — App com scopes, socket mode, sessão por thread. É a diferença entre "interessante" e "adotado".</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-emerald-400 mt-1">✓</span> <div><strong class="text-white">Feishu/WeChat/WeCom compartilham abstração</strong><span class="text-neutral-400"> — mesmo contrato interno, features chegam em paralelo. Estudo de caso de plugabilidade.</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-emerald-400 mt-1">✓</span> <div><strong class="text-white">LangSmith tem o melhor ROI</strong><span class="text-neutral-400"> — três variáveis no .env, árvore de chamadas, custo, erros, datasets. Uso pessoal = sem pensar.</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-emerald-400 mt-1">✓</span> <div><strong class="text-white">Langfuse é a alternativa self-hosted</strong><span class="text-neutral-400"> — dados ficam com você, Apache 2.0, compliance-friendly. Intercambiável com LangSmith via config.</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-emerald-400 mt-1">✓</span> <div><strong class="text-white">Canal e execução são independentes</strong><span class="text-neutral-400"> — o mesmo lead_agent atende UI, Telegram, Slack. Trace revela isso instantaneamente.</span></div> </div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-emerald-400 mb-2">Próxima Trilha:</h3> <p class="text-neutral-300">Trilha 2 — 🧭 DeerFlow Avançado I</p> <p class="text-neutral-400 text-sm mt-1">Sub-agents, context engineering, composição de skills, custom agents e monitoramento. Você sai do fundamentalismo e começa a montar agentes que parecem o seu time.</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="modulo-1-6.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Módulo Anterior</a> <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">Voltar para Trilha</a> <a href="../trilha2/index.html" class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors">Próxima Trilha →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>DeerFlow 2.0 — do básico ao avançado · <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a> · 2026</p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
     const htmlEl = document.documentElement;
@@ -456,8 +42,45 @@
       darkIcon.classList.toggle('hidden'); lightIcon.classList.toggle('hidden');
       htmlEl.classList.toggle('dark');
       localStorage.setItem('color-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

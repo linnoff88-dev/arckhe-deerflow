@@ -1,16 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🦌 DeerFlow 2.0 — do básico ao avançado | ARCKHÉ AI</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>🦌 DeerFlow 2.0 — do básico ao avançado | ARCKHÉ AI</title> <script src="https://cdn.tailwindcss.com"></script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <script> tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
@@ -21,242 +40,7 @@
                     }
                 }
             }
-        }
-    </script>
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        .dark body { background-color: #111827; }
-
-        /* Light mode - base */
-        html:not(.dark) body { background-color: #f8fafc; }
-        html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-        html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-        html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-        html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-        html:not(.dark) .text-neutral-100, html:not(.dark) .text-white { color: #111827; }
-        html:not(.dark) .text-neutral-300, html:not(.dark) .text-gray-300 { color: #4b5563; }
-        html:not(.dark) .text-neutral-400, html:not(.dark) .text-gray-400 { color: #6b7280; }
-        html:not(.dark) .text-neutral-500, html:not(.dark) .text-gray-500 { color: #9ca3af; }
-        html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-        html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-        /* Light mode - remove gradientes (fundo uniforme) */
-        html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-
-        /* Light mode - cores especiais */
-        html:not(.dark) .text-primary { color: #6C67BD; }
-        html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-        html:not(.dark) .text-sky-400 { color: #697B93; }
-        html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-
-        /* Light mode - nav */
-        html:not(.dark) .bg-dark-900\/90 { background-color: rgba(255, 255, 255, 0.95); }
-        html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-
-        /* Light mode - T1 Emerald */
-        html:not(.dark) .text-emerald-400 { color: #059669; }
-        html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.12); }
-        html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5, 150, 105, 0.25); }
-        html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-        html:not(.dark) .group:hover .group-hover\:text-emerald-400 { color: #059669; }
-
-        /* Light mode - T2 Blue */
-        html:not(.dark) .text-blue-400 { color: #2563eb; }
-        html:not(.dark) .bg-blue-500\/20 { background-color: rgba(37, 99, 235, 0.12); }
-        html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
-        html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-        html:not(.dark) .group:hover .group-hover\:text-blue-400 { color: #2563eb; }
-
-        /* Light mode - T3 Purple */
-        html:not(.dark) .text-purple-400 { color: #7c3aed; }
-        html:not(.dark) .bg-purple-500\/20 { background-color: rgba(124, 58, 237, 0.12); }
-        html:not(.dark) .border-purple-500\/30 { border-color: rgba(124, 58, 237, 0.25); }
-        html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-        html:not(.dark) .group:hover .group-hover\:text-purple-400 { color: #7c3aed; }
-
-        /* Light mode - T4 Amber */
-        html:not(.dark) .text-amber-400 { color: #6C67BD; }
-        html:not(.dark) .bg-amber-500\/20 { background-color: rgba(217, 119, 6, 0.12); }
-        html:not(.dark) .border-amber-500\/30 { border-color: rgba(217, 119, 6, 0.25); }
-        html:not(.dark) .hover\:text-amber-400:hover { color: #6C67BD; }
-        html:not(.dark) .group:hover .group-hover\:text-amber-400 { color: #6C67BD; }
-    
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-white min-h-screen">
-
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 bg-dark-900/90 backdrop-blur-md border-b border-dark-700">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center gap-3">
-                    <span class="text-yellow-400 font-bold text-xl">🦌 DeerFlow 2.0</span>
-                    <span class="text-gray-500">|</span>
-                    <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-                </div>
-                <button id="theme-toggle" type="button" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors">
-                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/>
-                    </svg>
-                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero -->
-    <section class="pt-32 pb-16 px-4">
-        <div class="max-w-4xl mx-auto text-center">
-            <div class="text-6xl mb-6">🦌</div>
-            <h1 class="text-4xl sm:text-5xl font-extrabold mb-4 bg-gradient-to-r from-yellow-400 to-amber-500 bg-clip-text text-transparent">
-                DeerFlow 2.0 — do básico ao avançado
-            </h1>
-            <p class="text-lg sm:text-xl text-gray-400 mb-6 max-w-2xl mx-auto">
-                Curso completo sobre o <strong class="text-yellow-400">super agent harness</strong> open-source da ByteDance. Do primeiro "olá mundo" até estender o harness com skills, sub-agents, MCP servers e providers customizados.
-            </p>
-            <p class="text-base text-gray-500 mb-10 max-w-2xl mx-auto">
-                Dois tracks + um módulo comparativo. Teoria curta, lab em todo módulo, foco em usar e estender — nêo só ler.
-            </p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-xl mx-auto">
-                <div class="bg-dark-800 rounded-xl p-4 border border-dark-700">
-                    <div class="text-2xl font-bold text-primary">4</div>
-                    <div class="text-sm text-gray-400">Trilhas</div>
-                </div>
-                <div class="bg-dark-800 rounded-xl p-4 border border-dark-700">
-                    <div class="text-2xl font-bold text-primary">21</div>
-                    <div class="text-sm text-gray-400">Módulos</div>
-                </div>
-                <div class="bg-dark-800 rounded-xl p-4 border border-dark-700">
-                    <div class="text-2xl font-bold text-primary">21</div>
-                    <div class="text-sm text-gray-400">Labs</div>
-                </div>
-                <div class="bg-dark-800 rounded-xl p-4 border border-dark-700">
-                    <div class="text-2xl font-bold text-primary">Básico → Avançado</div>
-                    <div class="text-sm text-gray-400">Nível</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Trilhas Grid -->
-    <section class="pb-20 px-4">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-2xl font-bold mb-8 text-center text-gray-300">Trilhas do Curso</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-                <!-- T1 Fundamentos -->
-                <a href="curso/trilha1/index.html" class="group block bg-gradient-to-b from-emerald-900/30 to-dark-800 border border-emerald-500/30 rounded-2xl p-6 hover:scale-[1.03] hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-300">
-                    <div class="text-4xl mb-3">🌱</div>
-                    <div class="text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1">Trilha 1</div>
-                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Fundamentos</h3>
-                    <p class="text-sm text-gray-400 mb-3">O que é, como instalar, como usar no dia a dia — sem tocar código.</p>
-                    <div class="flex items-center gap-2">
-                        <span class="bg-emerald-500/20 text-emerald-400 text-xs font-medium px-2.5 py-1 rounded-full">7 módulos</span>
-                    </div>
-                </a>
-
-                <!-- T2 Avançado I -->
-                <a href="curso/trilha2/index.html" class="group block bg-gradient-to-b from-blue-900/30 to-dark-800 border border-blue-500/30 rounded-2xl p-6 hover:scale-[1.03] hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300">
-                    <div class="text-4xl mb-3">🧠</div>
-                    <div class="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-1">Trilha 2</div>
-                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">Avançado I: Arquitetura & Extensêo</h3>
-                    <p class="text-sm text-gray-400 mb-3">LangGraph interno, middleware, skills, sub-agents e MCP servers.</p>
-                    <div class="flex items-center gap-2">
-                        <span class="bg-blue-500/20 text-blue-400 text-xs font-medium px-2.5 py-1 rounded-full">5 módulos</span>
-                    </div>
-                </a>
-
-                <!-- T3 Avançado II -->
-                <a href="curso/trilha3/index.html" class="group block bg-gradient-to-b from-purple-900/30 to-dark-800 border border-purple-500/30 rounded-2xl p-6 hover:scale-[1.03] hover:shadow-lg hover:shadow-purple-500/10 transition-all duration-300">
-                    <div class="text-4xl mb-3">⚙️</div>
-                    <div class="text-xs font-semibold text-purple-400 uppercase tracking-wider mb-1">Trilha 3</div>
-                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">Avançado II: Plataforma</h3>
-                    <p class="text-sm text-gray-400 mb-3">Providers, sandbox, memória avançada, embed e contribuiçêo upstream.</p>
-                    <div class="flex items-center gap-2">
-                        <span class="bg-purple-500/20 text-purple-400 text-xs font-medium px-2.5 py-1 rounded-full">5 módulos</span>
-                    </div>
-                </a>
-
-                <!-- T4 Comparativo -->
-                <a href="curso/trilha4/index.html" class="group block bg-gradient-to-b from-amber-900/30 to-dark-800 border border-amber-500/30 rounded-2xl p-6 hover:scale-[1.03] hover:shadow-lg hover:shadow-amber-500/10 transition-all duration-300">
-                    <div class="text-4xl mb-3">⚖️</div>
-                    <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">Trilha 4</div>
-                    <h3 class="text-lg font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">Comparativo</h3>
-                    <p class="text-sm text-gray-400 mb-3">DeerFlow vs. Claude Code vs. Antigravity — quando usar o quê.</p>
-                    <div class="flex items-center gap-2">
-                        <span class="bg-amber-500/20 text-amber-400 text-xs font-medium px-2.5 py-1 rounded-full">4 módulos</span>
-                    </div>
-                </a>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Quem é este curso -->
-    <section class="pb-20 px-4">
-        <div class="max-w-4xl mx-auto">
-            <div class="bg-dark-800 rounded-2xl border border-dark-700 p-8">
-                <h2 class="text-2xl font-bold mb-6 text-gray-300">Para quem é este curso</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                        <h3 class="text-lg font-semibold text-emerald-400 mb-2">🌱 Track 1 — Fundamentos</h3>
-                        <p class="text-gray-400 text-sm">Devs curiosos, PMs técnicos e pesquisadores que querem usar o DeerFlow no dia a dia. <strong class="text-gray-300">Nêo exige Python avançado.</strong> Ao final, você configura, opera e extrai valor real sem tocar em código.</p>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-semibold text-blue-400 mb-2">🧠 Tracks 2 e 3 — Avançado</h3>
-                        <p class="text-gray-400 text-sm">Engenheiros de IA, platform engineers e contribuidores upstream. <strong class="text-gray-300">Pré-requisito:</strong> Track 1 + Python 3.12 + noçêo de LangGraph/LangChain. Ao final, você estende o harness, embute em outro sistema e abre PRs.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Banner de lançamento -->
-    <section class="pb-20 px-4">
-        <div class="max-w-3xl mx-auto text-center">
-            <img src="assets/deerflow-launch.png" alt="DeerFlow 2.0 — Lançamento · Super Agente IA · Executa Tarefas · Open Source" class="w-full rounded-2xl border border-dark-700 shadow-2xl shadow-blue-500/10" />
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="border-t border-dark-700 py-8 px-4">
-        <div class="max-w-6xl mx-auto text-center text-gray-500 text-sm">
-            <p>Feito com dedicaçêo por <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a> · 2026</p>
-        </div>
-    </footer>
-
-    <!-- Theme Toggle -->
-    <script>
-        const toggle = document.getElementById('theme-toggle');
+        } </script> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100,html:not(.dark) .text-white{color:#111827}html:not(.dark) .text-gray-300,html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-gray-400,html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-gray-500,html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .bg-dark-900\/90{background-color:rgba(255,255,255,.95)}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .group:hover .group-hover\:text-emerald-400{color:#059669}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-500\/20{background-color:rgba(37,99,235,.12)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .group:hover .group-hover\:text-blue-400{color:#2563eb}html:not(.dark) .text-purple-400{color:#7c3aed}html:not(.dark) .bg-purple-500\/20{background-color:rgba(124,58,237,.12)}html:not(.dark) .border-purple-500\/30{border-color:rgba(124,58,237,.25)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .group:hover .group-hover\:text-purple-400{color:#7c3aed}html:not(.dark) .text-amber-400{color:#6c67bd}html:not(.dark) .bg-amber-500\/20{background-color:rgba(217,119,6,.12)}html:not(.dark) .border-amber-500\/30{border-color:rgba(217,119,6,.25)}html:not(.dark) .hover\:text-amber-400:hover{color:#6c67bd}html:not(.dark) .group:hover .group-hover\:text-amber-400{color:#6c67bd}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-white min-h-screen"> <nav class="fixed top-0 w-full z-50 bg-dark-900/90 backdrop-blur-md border-b border-dark-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex items-center justify-between h-16"> <div class="flex items-center gap-3"> <span class="text-yellow-400 font-bold text-xl">🦌 DeerFlow 2.0</span> <span class="text-gray-500">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <button id="theme-toggle" type="button" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/> </svg> </button> </div> </div> </nav> <section class="pt-32 pb-16 px-4"> <div class="max-w-4xl mx-auto text-center"> <div class="text-6xl mb-6">🦌</div> <h1 class="text-4xl sm:text-5xl font-extrabold mb-4 bg-gradient-to-r from-yellow-400 to-amber-500 bg-clip-text text-transparent"> DeerFlow 2.0 — do básico ao avançado </h1> <p class="text-lg sm:text-xl text-gray-400 mb-6 max-w-2xl mx-auto"> Curso completo sobre o <strong class="text-yellow-400">super agent harness</strong> open-source da ByteDance. Do primeiro "olá mundo" até estender o harness com skills, sub-agents, MCP servers e providers customizados. </p> <p class="text-base text-gray-500 mb-10 max-w-2xl mx-auto"> Dois tracks + um módulo comparativo. Teoria curta, lab em todo módulo, foco em usar e estender — não só ler. </p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-xl mx-auto"> <div class="bg-dark-800 rounded-xl p-4 border border-dark-700"> <div class="text-2xl font-bold text-primary">4</div> <div class="text-sm text-gray-400">Trilhas</div> </div> <div class="bg-dark-800 rounded-xl p-4 border border-dark-700"> <div class="text-2xl font-bold text-primary">21</div> <div class="text-sm text-gray-400">Módulos</div> </div> <div class="bg-dark-800 rounded-xl p-4 border border-dark-700"> <div class="text-2xl font-bold text-primary">21</div> <div class="text-sm text-gray-400">Labs</div> </div> <div class="bg-dark-800 rounded-xl p-4 border border-dark-700"> <div class="text-2xl font-bold text-primary">Básico → Avançado</div> <div class="text-sm text-gray-400">Nível</div> </div> </div> </div> </section> <section class="pb-20 px-4"> <div class="max-w-6xl mx-auto"> <h2 class="text-2xl font-bold mb-8 text-center text-gray-300">Trilhas do Curso</h2> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"> <a href="curso/trilha1/index.html" class="group block bg-gradient-to-b from-emerald-900/30 to-dark-800 border border-emerald-500/30 rounded-2xl p-6 hover:scale-[1.03] hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-300"> <div class="text-4xl mb-3">🌱</div> <div class="text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1">Trilha 1</div> <h3 class="text-lg font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Fundamentos</h3> <p class="text-sm text-gray-400 mb-3">O que é, como instalar, como usar no dia a dia — sem tocar código.</p> <div class="flex items-center gap-2"> <span class="bg-emerald-500/20 text-emerald-400 text-xs font-medium px-2.5 py-1 rounded-full">7 módulos</span> </div> </a> <a href="curso/trilha2/index.html" class="group block bg-gradient-to-b from-blue-900/30 to-dark-800 border border-blue-500/30 rounded-2xl p-6 hover:scale-[1.03] hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300"> <div class="text-4xl mb-3">🧠</div> <div class="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-1">Trilha 2</div> <h3 class="text-lg font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">Avançado I: Arquitetura & Extensão</h3> <p class="text-sm text-gray-400 mb-3">LangGraph interno, middleware, skills, sub-agents e MCP servers.</p> <div class="flex items-center gap-2"> <span class="bg-blue-500/20 text-blue-400 text-xs font-medium px-2.5 py-1 rounded-full">5 módulos</span> </div> </a> <a href="curso/trilha3/index.html" class="group block bg-gradient-to-b from-purple-900/30 to-dark-800 border border-purple-500/30 rounded-2xl p-6 hover:scale-[1.03] hover:shadow-lg hover:shadow-purple-500/10 transition-all duration-300"> <div class="text-4xl mb-3">⚙️</div> <div class="text-xs font-semibold text-purple-400 uppercase tracking-wider mb-1">Trilha 3</div> <h3 class="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">Avançado II: Plataforma</h3> <p class="text-sm text-gray-400 mb-3">Providers, sandbox, memória avançada, embed e contribuição upstream.</p> <div class="flex items-center gap-2"> <span class="bg-purple-500/20 text-purple-400 text-xs font-medium px-2.5 py-1 rounded-full">5 módulos</span> </div> </a> <a href="curso/trilha4/index.html" class="group block bg-gradient-to-b from-amber-900/30 to-dark-800 border border-amber-500/30 rounded-2xl p-6 hover:scale-[1.03] hover:shadow-lg hover:shadow-amber-500/10 transition-all duration-300"> <div class="text-4xl mb-3">⚖️</div> <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">Trilha 4</div> <h3 class="text-lg font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">Comparativo</h3> <p class="text-sm text-gray-400 mb-3">DeerFlow vs. Claude Code vs. Antigravity — quando usar o quê.</p> <div class="flex items-center gap-2"> <span class="bg-amber-500/20 text-amber-400 text-xs font-medium px-2.5 py-1 rounded-full">4 módulos</span> </div> </a> </div> </div> </section> <section class="pb-20 px-4"> <div class="max-w-4xl mx-auto"> <div class="bg-dark-800 rounded-2xl border border-dark-700 p-8"> <h2 class="text-2xl font-bold mb-6 text-gray-300">Para quem é este curso</h2> <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> <div> <h3 class="text-lg font-semibold text-emerald-400 mb-2">🌱 Track 1 — Fundamentos</h3> <p class="text-gray-400 text-sm">Devs curiosos, PMs técnicos e pesquisadores que querem usar o DeerFlow no dia a dia. <strong class="text-gray-300">Não exige Python avançado.</strong> Ao final, você configura, opera e extrai valor real sem tocar em código.</p> </div> <div> <h3 class="text-lg font-semibold text-blue-400 mb-2">🧠 Tracks 2 e 3 — Avançado</h3> <p class="text-gray-400 text-sm">Engenheiros de IA, platform engineers e contribuidores upstream. <strong class="text-gray-300">Pré-requisito:</strong> Track 1 + Python 3.12 + noção de LangGraph/LangChain. Ao final, você estende o harness, embute em outro sistema e abre PRs.</p> </div> </div> </div> </div> </section> <section class="pb-20 px-4"> <div class="max-w-3xl mx-auto text-center"> <img src="assets/deerflow-launch.png" alt="DeerFlow 2.0 — Lançamento · Super Agente IA · Executa Tarefas · Open Source" class="w-full rounded-2xl border border-dark-700 shadow-2xl shadow-blue-500/10"> </div> </section> <footer class="border-t border-dark-700 py-8 px-4"> <div class="max-w-6xl mx-auto text-center text-gray-500 text-sm"> <p>Feito com dedicação por <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a> · 2026</p> </div> </footer> <script> const toggle = document.getElementById('theme-toggle');
         const html = document.documentElement;
         const darkIcon = document.getElementById('theme-toggle-dark-icon');
         const lightIcon = document.getElementById('theme-toggle-light-icon');
@@ -264,8 +48,45 @@
         toggle.addEventListener('click', function() {
             darkIcon.classList.toggle('hidden'); lightIcon.classList.toggle('hidden');
             if (html.classList.contains('dark')) { html.classList.remove('dark'); localStorage.setItem('color-theme', 'light'); } else { html.classList.add('dark'); localStorage.setItem('color-theme', 'dark'); }
-        });
-    </script>
-
-</body>
-</html>
+        }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
